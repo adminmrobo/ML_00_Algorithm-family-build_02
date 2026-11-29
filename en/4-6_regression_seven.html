@@ -796,7 +796,7 @@ var LANG='en';
 /* Language switcher (shared by every language edition).
    Korean lives at the repo root; other languages in en/ zh/ ja/ uz/ ru/ with the same file names.
    First visit follows the browser language; the choice is remembered; ?lang=xx forces one. */
-var LANGS=[['ko','한국어'],['en','English'],['zh','中文'],['ja','日本語'],['uz',"O'zbekcha"],['ru','Русский']];
+var LANGS=[['ko','한국어'],['en','English'],['zh','中文'],['ja','日本語'],['uz',"O'zbekcha"],['ru','Русский'],['vi','Tiếng Việt']];
 function langHref(to){var f=location.pathname.split('/').pop()||'index.html';return (LANG==='ko'?'':'../')+(to==='ko'?'':to+'/')+f+location.hash;}
 function langGo(to){try{localStorage.setItem('afam-lang',to);}catch(e){}if(to!==LANG)location.href=langHref(to);}
 (function(){var ok=LANGS.map(function(l){return l[0]}),q=null;
