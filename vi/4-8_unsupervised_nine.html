@@ -418,7 +418,7 @@ nav.top .score{flex:0 0 auto}
 <meta name="dcterms.isPartOf" content="Sơ đồ gia phả họ thuật toán trí tuệ nhân tạo — Mục lục">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục của trang này">
   <div class="wrap">
@@ -1344,7 +1344,7 @@ var FILES={
  function cap(){var o=UNS9.run(set,alg,opt()),t='';
   if(alg==='km')t='Tam giác là tâm. Mỗi điểm nhận màu của tâm gần nhất, và tâm di chuyển đến trung bình các điểm cùng màu. Lặp lại hai bước này cho đến khi tâm dừng.'+(set==='moons'?' Với hình trăng khuyết, hai tâm nằm lơ lửng giữa không trung chứ không ở giữa từng trăng, nên chia đôi cả hai trăng theo chiều ngang.':set==='varied'?' Các điểm ở rìa nhóm lớn lại gần tâm của nhóm nhỏ hơn nên bị cướp mất.':'');
   else if(alg==='kmed')t='Ô vuông là điểm đại diện (medoid). Khác K-Means ở chỗ đại diện là một điểm dữ liệu thật. Vẫn giả định nhóm tròn nên hình trăng khuyết vẫn khó.';
-  else if(alg==='db')t='Vòng tròn xám là bán kính ε (chỉ vẽ một số điểm). Có từ 5 láng giềng trở lên trong vòng thì là điểm lõi, các điểm lõi nối nhau thành một nhóm. × là điểm nhiễu không thuộc nhóm nào. Hiện có nhóm '+o.k+'개, 잡음 '+o.noise+'.'+(set==='varied'?' Khó dùng một ε để khớp cả nhóm nhỏ dày đặc lẫn nhóm lớn thưa thớt.':'');
+  else if(alg==='db')t='Vòng tròn xám là bán kính ε (chỉ vẽ một số điểm). Có từ 5 láng giềng trở lên trong vòng thì là điểm lõi, các điểm lõi nối nhau thành một nhóm. × là điểm nhiễu không thuộc nhóm nào. Hiện có nhóm '+o.k+'điểm, nhiễu '+o.noise+'.'+(set==='varied'?' Khó dùng một ε để khớp cả nhóm nhỏ dày đặc lẫn nhóm lớn thưa thớt.':'');
   else if(alg==='ag')t='Cây bên dưới là dendrogram. Các điểm gần nhau gộp trước rồi đi lên trên. Cắt ở độ cao đường chấm đỏ thì số nhóm bằng số nhánh bên dưới. '+(link==='single'?'Liên kết đơn đo khoảng cách bằng hai điểm gần nhất nên bám theo hình trăng khuyết kéo dài tốt.':'Liên kết trung bình dùng trung bình khoảng cách của mọi cặp điểm, nên thích hợp với nhóm tròn.');
   else t='Điểm càng đậm thì xác suất thuộc nhóm đó càng cao, càng nhạt thì càng mơ hồ giữa hai nhóm. Elip là độ phân tán đã học của từng nhóm (1 và 2 độ lệch chuẩn). Vì học kích cỡ và độ phân tán riêng cho từng nhóm nên mạnh với nhóm có kích cỡ khác nhau.';
   $('labCap').innerHTML=t;}
@@ -1362,9 +1362,9 @@ Duel('d8',{title:'Hai hình trăng khuyết, ai chia đúng?',q:'150 điểm c�
  fly:['DBSCAN (ε 0.27, láng giềng tối thiểu 5)','Hình nhóm không tròn mà? Phải gom những điểm dính liền nhau lại.'],robo:['K-Means, k = 2','Đã đoán đúng cả số nhóm là hai. Xong. Nhanh và rẻ.'],roboMood:'coin',
  run:async function(p){p(.3);await wait(150);var a=UNS9.run('moons','db'),b=UNS9.run('moons','km');p(1);
   return {winner:a.score>b.score?'f':(a.score<b.score?'r':'d'),big:false,
-   measure:'Mở két ra so với đáp án đây. DBSCAN phía Ruồi giấm tìm được nhóm '+a.k+'개를 찾았고 정답 겹침 '+pct(a.score)+'đã mở két và đối chiếu với đáp án. DBSCAN của Nhà nghiên cứu Ruồi giấm tìm được | cụm, độ trùng khớp với đáp án là |, (nhiễu '+a.noise+'đã mở két và đối chiếu với đáp án. DBSCAN của Nhà nghiên cứu Ruồi giấm tìm được | cụm, độ trùng khớp với đáp án là | (nhiễu '+pct(b.score)+'. K-Means đã chia đôi hai hình trăng khuyết theo chiều ngang ở giữa.',
+   measure:'Mở két ra so với đáp án đây. DBSCAN phía Ruồi giấm tìm được nhóm '+a.k+'điểm và trùng đáp án '+pct(a.score)+'đã mở két và đối chiếu với đáp án. DBSCAN của Nhà nghiên cứu Ruồi giấm tìm được | cụm, độ trùng khớp với đáp án là |, (nhiễu '+a.noise+'đã mở két và đối chiếu với đáp án. DBSCAN của Nhà nghiên cứu Ruồi giấm tìm được | cụm, độ trùng khớp với đáp án là | (nhiễu '+pct(b.score)+'. K-Means đã chia đôi hai hình trăng khuyết theo chiều ngang ở giữa.',
    verdict:'K-Means giả định nhóm tròn. Nếu giả định sai thì dù đoán đúng số nhóm vẫn thua. Khu này thuộc về phía Ruồi giấm.',key:'Trước khi chọn thuật toán, hãy xem hình dạng nhóm trước.',
-   render:function(box){box.innerHTML=statGrid([[pct(a.score),'Ruồi giấm · DBSCAN trùng khớp đáp án','f'],[a.k+'개 / '+a.noise+'cái','Nhóm DBSCAN / nhiễu','f'],[pct(b.score),'AbaBot · K-Means trùng khớp đáp án','r'],['2 (chỉ định)','Nhóm K-Means','r']])+
+   render:function(box){box.innerHTML=statGrid([[pct(a.score),'Ruồi giấm · DBSCAN trùng khớp đáp án','f'],[a.k+'điểm / '+a.noise+'cái','Nhóm DBSCAN / nhiễu','f'],[pct(b.score),'AbaBot · K-Means trùng khớp đáp án','r'],['2 (chỉ định)','Nhóm K-Means','r']])+
     '<div class="two" style="margin-top:12px"><figure style="margin:0"><canvas class="fig" id="dA" aria-label="Hình DBSCAN tìm hai hình trăng khuyết thành hai nhóm riêng"></canvas><figcaption class="muted" style="font-size:13px">Ruồi giấm · DBSCAN</figcaption></figure><figure style="margin:0"><canvas class="fig" id="dB" aria-label="Hình K-Means chia đôi hai hình trăng khuyết theo chiều ngang ở giữa"></canvas><figcaption class="muted" style="font-size:13px">AbaBot · K-Means</figcaption></figure></div>';
     function dr(){plotSet($('dA'),'moons',a.a,200);plotSet($('dB'),'moons',b.a,200,{post:function(ctx,F){b.C.forEach(function(c,j){circ(ctx,F.X(c[0]),F.Y(c[1]),7,kcol(j),cols().text,2);});}});}setTimeout(dr,0);onRedraw(dr);}};},
  alts:[{label:'Nếu nhóm là hình tròn thì sao?',run:async function(box){var a=UNS9.run('blobs','db'),b=UNS9.run('blobs','km');
@@ -1454,7 +1454,7 @@ var CODE={title:'Năm thuật toán phân cụm và hai phương pháp giảm ch
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>

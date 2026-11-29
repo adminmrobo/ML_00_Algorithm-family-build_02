@@ -418,7 +418,7 @@ nav.top .score{flex:0 0 auto}
 <meta name="dcterms.isPartOf" content="Sơ đồ gia phả họ thuật toán trí tuệ nhân tạo — Mục lục">
 <!-- /lab-kg:head -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
-</head>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <nav class="top" aria-label="Mục lục của trang này">
   <div class="wrap">
@@ -1387,7 +1387,7 @@ Duel('d9',{title:'Bảng hay công thức?',q:'Cùng một lượng luyện tậ
  run:async function(p){var S=[1,2,3],A=RL3.env(5,RL3.SNAKE),B=RL3.env(20);p(.15);await wait(30);
   var at=RL3.avg(A,'t',60,S);p(.3);await wait(20);var aa=RL3.avg(A,'a',60,S);p(.5);await wait(20);var bt=RL3.avg(B,'t',40,S);p(.8);await wait(20);var ba=RL3.avg(B,'a',40,S);p(1);
   var w1=at.rate>aa.rate?'f':(at.rate<aa.rate?'r':'d'),w2=bt.rate>ba.rate?'f':(bt.rate<ba.rate?'r':'d'),w=w1===w2?w1:'d';
-  return {winner:w,measure:'① Trên mê cung zigzag 5×5, bảng Q của Ruồi giấm đạt '+pct(at.rate)+', còn Q xấp xỉ của AbaBot đạt '+pct(aa.rate)+'. ② Trên lưới trống 20×20, bảng Q đạt '+pct(bt.rate)+', còn Q xấp xỉ đạt '+pct(ba.rate)+'. Số ghi nhớ là '+at.params+' so với '+aa.params+'개, 20×20에서 '+bt.params.toLocaleString()+' so với '+ba.params+'개였어요.',
+  return {winner:w,measure:'① Trên mê cung zigzag 5×5, bảng Q của Ruồi giấm đạt '+pct(at.rate)+', còn Q xấp xỉ của AbaBot đạt '+pct(aa.rate)+'. ② Trên lưới trống 20×20, bảng Q đạt '+pct(bt.rate)+', còn Q xấp xỉ đạt '+pct(ba.rate)+'. Số ghi nhớ là '+at.params+' so với '+aa.params+'điểm, ở lưới 20×20 là '+bt.params.toLocaleString()+' so với '+ba.params+'số.',
    verdict:'Cả hai đều đúng. Trong mê cung nhỏ, bảng ghi giá trị từng ô nên tránh tường chính xác, còn trên lưới lớn thì công thức chia sẻ điều học được giữa các ô gần nhau đã thắng. Vùng này ghi là chia đều.',key:'Quy mô bài toán quyết định công cụ.',
    render:function(box){box.innerHTML=statGrid([[pct(at.rate),'① Mê cung · Bảng Q','f'],[pct(aa.rate),'① Mê cung · Q xấp xỉ','r'],[pct(bt.rate),'② 20×20 · Bảng Q','f'],[pct(ba.rate),'② 20×20 · Q xấp xỉ','r']])+
     '<div class="two" style="margin-top:12px"><figure style="margin:0"><canvas class="fig" id="dA" aria-label="Trên mê cung zigzag 5×5, mỗi ô có chạm trạm sạc (xanh) hay không (đỏ). Bên trái bảng Q, bên phải Q xấp xỉ"></canvas><figcaption class="muted" style="font-size:13px">① Mê cung zigzag 5×5 · hạt 1 (xanh = chạm được, đỏ = không chạm được)</figcaption></figure><figure style="margin:0"><canvas class="fig" id="dB" aria-label="Trên lưới trống 20×20, mỗi ô có chạm trạm sạc hay không. Bên trái bảng Q, bên phải Q xấp xỉ"></canvas><figcaption class="muted" style="font-size:13px">② Lưới trống 20×20 · hạt 1</figcaption></figure></div>'+
@@ -1440,7 +1440,7 @@ var CODE={title:'Q-Learning trên mê cung lưới và giới hạn của bảng
 boot();
 </script>
 <!-- lab-kg:script -->
-<script src="../kg/kgx.js"></script>
+<script src="../kg/kgx.vi.js"></script>
 <!-- /lab-kg:script -->
 </body>
 </html>
